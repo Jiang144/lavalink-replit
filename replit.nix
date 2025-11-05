@@ -1,6 +1,7 @@
 { pkgs }: {
-	deps = [
-	pkgs.nodejs-16_x 
-	pkgs.jdk
-	];
+  deps = [
+    pkgs.jdk17
+    pkgs.wget
+    pkgs.curl
+  ];
 }

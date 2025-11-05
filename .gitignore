@@ -1,5 +1,21 @@
+# Lavalink JAR file (will be downloaded automatically)
 Lavalink.jar
+
+# Logs
+logs/
 *.log
-*.pid
-application-local.yml
+
+# Java
+*.class
+*.jar
+!Lavalink.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
 

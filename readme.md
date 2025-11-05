@@ -1,52 +1,106 @@
-# Updating to latest
+# Lavalink Server for Replit
 
-### You need to delete the lavalink.jar and get the latest application.yml from this repo.
+A ready-to-use Lavalink server setup for Replit, perfect for Discord music bots.
 
-# Lavalink on Replit
-[![Run on Repl.it](https://repl.it/badge/github/DarrenOfficial/lavalink-replit)](https://repl.it/github/DarrenOfficial/lavalink-replit)
+## 🚀 Quick Start
 
+1. **Fork this Repl** or create a new one from this template
+2. **Click the "Run" button** - The server will automatically download and start Lavalink
+3. **Use the connection details** in your Discord bot:
+   - **Host:** `0.0.0.0` (or your Replit URL)
+   - **Port:** `2333`
+   - **Password:** `youshallnotpass`
 
+## 📋 Configuration
 
-## Installation
+### Default Settings
+- **Port:** 2333
+- **Password:** `youshallnotpass` (change this in `application.yml`)
+- **Address:** 0.0.0.0 (accessible from anywhere)
 
-Fork this github repository. then create a new replit project.
+### Customizing Configuration
 
-or [click me](https://replit.com/github/DarrenOfficial/lavalink-replit) to install it automatically.
+Edit `application.yml` to customize:
+- Server port and address
+- Password (highly recommended to change!)
+- Audio sources (YouTube, SoundCloud, etc.)
+- Audio filters and quality settings
 
-# How to use
-* Run the replit
-* copy the replit url and put it to your bot
-### make sure you remove `https://` and always connect with the port 443
+### Changing the Password
 
-## Ignore authentication fail from 172.X.X.X
-It's normal, especially when you ping it with uptimerobot or freshworks.
-it might show multiple times when you refresh the repl.it window.
+**IMPORTANT:** Change the default password in `application.yml`:
 
-![](https://cdn.discordapp.com/attachments/855346696590589976/947185882056777818/unknown.png)
-
-Example `bot config`
-
-
-![botconfreplit](https://cdn.darrennathanael.com/assets/discord/lavalinkconfigbot.jpeg)
-
-Test bot from https://github.com/SudhanPlayz/Discord-MusicBot
-
-- - -
-
-## Note & such
-The default port to connect is `443` and the default password is `maybeiwasboring`
-You can’t change the lavalink port! it will default to 443 due to how replit work.
-
-### How to keep the replit on with [freshping](https://www.freshworks.com/website-monitoring/)
-Go to [freshping](https://www.freshworks.com/website-monitoring/), and set HTTP request to your app I.e. `https://lavalink-replit.sexsells.repl.co/metrics`
-and it should show that it's online. if it's show offline, go to your application.yml and make sure metrics is set to on
-![freshpingisbetterthanuptimerobot](https://darrennathanael.com/cdn/873E3AB4-8862-49A2-B5F6-5A0B97E3BCF1.jpeg)
-
-- - -
-only needed if the run button doesnt work.
-```bash
-chmod +x start.sh
+```yaml
+lavalink:
+  server:
+    password: "your_secure_password_here"
 ```
-```bash
-./start.sh
+
+## 🔧 Using with Discord.py (discord.py)
+
+```python
+import discord
+from discord.ext import commands
+
+class Music(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+    @commands.command()
+    async def play(self, ctx, *, query):
+        # Connect to Lavalink
+        # Host: your-repl-url.repl.co or 0.0.0.0
+        # Port: 2333
+        # Password: (from application.yml)
+        pass
 ```
+
+## 🔧 Using with discord.js
+
+```javascript
+const { Manager } = require("erela.js");
+
+const manager = new Manager({
+    nodes: [{
+        host: "0.0.0.0", // or your Replit URL
+        port: 2333,
+        password: "youshallnotpass" // change this!
+    }],
+    // ... other options
+});
+```
+
+## 📝 Notes
+
+- The server automatically downloads Lavalink on first run
+- The server runs on port 2333 by default
+- Make sure your Replit has enough resources allocated
+- The default password should be changed for security
+
+## 🔒 Security
+
+- **Change the default password** in `application.yml`
+- Consider restricting access if needed
+- Keep your Replit private if it contains sensitive configuration
+
+## 📚 Resources
+
+- [Lavalink Documentation](https://lavalink.dev/)
+- [Lavalink GitHub](https://github.com/lavalink-devs/Lavalink)
+- [Discord Bot Examples](https://github.com/lavalink-devs/Lavalink)
+
+## 🐛 Troubleshooting
+
+**Server won't start:**
+- Check if Java is installed (should be automatic via replit.nix)
+- Verify `application.yml` syntax is correct
+- Check Replit console for error messages
+
+**Can't connect from bot:**
+- Verify the port is correct (2333)
+- Check password matches in both bot and server
+- Ensure Replit is set to "Always On" if needed
+
+**Performance issues:**
+- Reduce `bufferDurationMs` and `frameBufferDurationMs` in `application.yml`
+- Lower `opusEncodingQuality` if CPU usage is high

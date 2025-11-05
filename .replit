@@ -1,7 +1,9 @@
-run = ["bash", "run.sh"]
+language = "nix"
 entrypoint = "run.sh"
-language = "java"
+
+[deploy]
+run = ["sh", "run.sh"]
 
 [env]
-JAVA_HOME = "/usr/lib/jvm/java-11-openjdk-amd64"
+JAVA_OPTS = "-Xmx512M -XX:+UseG1GC"
 
