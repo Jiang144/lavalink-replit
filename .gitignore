@@ -8,7 +8,6 @@ logs/
 # Java
 *.class
 *.jar
-!Lavalink.jar
 
 # OS
 .DS_Store

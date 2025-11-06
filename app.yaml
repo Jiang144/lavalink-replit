@@ -1,0 +1,31 @@
+name: lavalink-server
+region: nyc
+services:
+- name: lavalink
+  github:
+    repo: Jiang144/lavalink-replit
+    branch: main
+    deploy_on_push: true
+  dockerfile_path: Dockerfile
+  http_port: 8080
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  envs:
+  - key: PORT
+    value: "8080"
+    scope: RUN_TIME
+  - key: JAVA_OPTS
+    value: "-Xmx512M -XX:+UseG1GC"
+    scope: RUN_TIME
+  - key: LAVALINK_PASSWORD
+    value: "Rk@77999"
+    scope: RUN_TIME
+    type: SECRET
+  health_check:
+    http_path: /
+    initial_delay_seconds: 30
+    period_seconds: 10
+    timeout_seconds: 5
+    success_threshold: 1
+    failure_threshold: 3
+
